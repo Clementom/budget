@@ -193,9 +193,56 @@ const TIER_MULT = [1, 6, 12];
 const TIER_COLORS = ['#3E7C6B','#3E7C6B','#B8705F'];
 // בריכת רעיונות לדוגמה, לפי תקופה. נשלים אותה בהמשך.
 const POOL = [
-  ["מסאז' ושייק בתאילנד", '2 ראמן', 'ארוחת סושי מפנקת ביפן'],
-  ['נעלי ספורט חדשות', 'מופע של המילטון בלונדון'],
-  ['נעלי טיולים חדשות', '4 ימים מלאים בקיוטו']
+  {name: 'שייק בתאילנד', price: 10},
+  {name: 'מאפה קטן בכלוב ביפן', price: 10},
+  {name: 'אוניגרי ומשקה ב-7/11 יפן', price: 15},
+  {name: 'שניצל ובירה ב-7/11 יפן', price: 15},
+  {name: 'נקניקייה ולחמנייה בארץ', price: 15},
+  {name: 'ראמן ביפן', price: 20},
+  {name: 'קינוח בכלבו ביפן', price: 20},
+  {name: 'שכירות קטנוע ליום בקופנגן', price: 20},
+  {name: 'גבינת צדר', price: 20},
+  {name: 'ארוחת בוקר בסטארבקס יפן', price: 25},
+  {name: 'ארוחת סושי זולה', price: 30},
+  {name: 'עוגיות שורטברד סקוטיות', price: 30},
+  {name: 'לחם ומאפה ב-FIKA', price: 35},
+  {name: 'ארוחת ערב מפנקת בתאילנד או יפן', price: 45},
+  {name: '2 ראמן ביפן', price: 50},
+  {name: "מסאז' ושייק בתאילנד", price: 50},
+  {name: 'AESTURA Atobarrier 365 Cream', price: 50},
+  {name: 'ארוחת צהריים בגינזה', price: 60},
+  {name: 'ארוחת צהריים בלונדון', price: 60},
+  {name: 'The North Face Jaida top', price: 70},
+  {name: 'Cuisinart 7" Nonstick Skillet', price: 80},
+  {name: '3 ראמן ביפן', price: 90},
+  {name: 'לילה בהוסטל בקיוטו', price: 90},
+  {name: 'שבוע שיעורי יוגה בקופנגן', price: 90},
+  {name: 'מכנסיים וחולצה ביוניקלו', price: 100},
+  {name: 'לילה בקופנגן', price: 100},
+  {name: 'סוודר & other stories', price: 120},
+  {name: 'משחק זלדה', price: 150},
+  {name: 'כניסה ליום שלם לפארק בפוגי', price: 200},
+  {name: '90 עדשות מגע', price: 200},
+  {name: 'נעלי ספורט חדשות', price: 240},
+  {name: 'לילה בריוקאן ביפן', price: 250},
+  {name: 'מופע המילטון בלונדון', price: 300},
+  {name: 'Kånken Outlong', price: 380},
+  {name: 'יומיים בשמורה בתאילנד', price: 400},
+  {name: 'נעלי טיולים חדשות', price: 600},
+  {name: '3 ימים מלאים בקיוטו', price: 600},
+  {name: '4 ימים ביוון', price: 1000},
+  {name: '4 ימים מלאים בלונדון', price: 2000},
+  {name: 'שבוע טרק במון בלאן', price: 2500},
+  {name: 'טיסה לשבדיה', price: 2600},
+  {name: 'חודש אוכל ביפן', price: 4000},
+  {name: 'סקוטלנד', price: 5000},
+  {name: 'שבדיה דרך המלך! אור הצפון ארקטי', price: 5000},
+  {name: 'טרק בשבדיה', price: 6000},
+  {name: 'חודש בתאילנד', price: 10000},
+  {name: 'BAKE CHEESE TART', price: 6},
+  {name: 'סרט ביפן', price: 50},
+  {name: '3 לילות טוקיו Otsuka', price: 550},
+  {name: '3 לילות 9h שינגוקו', price: 250}
 ];
 
 function id(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
@@ -277,15 +324,22 @@ function renderAdd(){
 function renderIdeas(){
   document.getElementById('ideasAmt').innerHTML = fmt(ui.amount) + ' <span class="muted" style="font-size:14px">באשראי ' + esc(ui.card) + '</span>';
   document.getElementById('tiers').innerHTML = TIER_LABELS.map((label, i) => {
-    const list = POOL[i];
-    const shown = [];
-    for (let k = 0; k < Math.min(2, list.length); k++) shown.push(list[(ui.rot + k) % list.length]);
+    // רעיונות במרווח של 20% מעלה ומטה מהסכום. אם יש פחות משניים, לוקחים את הקרובים ביותר
+    const v = Math.max(1, ui.amount * TIER_MULT[i]);
+    let cands = POOL.filter(p => p.price >= v * 0.8 && p.price <= v * 1.2);
+    if (cands.length < 2) {
+      cands = POOL.slice()
+        .sort((a, b) => Math.abs(Math.log(a.price / v)) - Math.abs(Math.log(b.price / v)))
+        .slice(0, 4);
+    }
+    // הגרלה אקראית בכל רינדור, כך שכפתור "רעיונות אחרים" מביא שילוב חדש
+    const shown = cands.slice().sort(() => Math.random() - 0.5).slice(0, 2);
     return `<div class="tier">
       <div style="display:flex;justify-content:space-between;align-items:baseline">
         <span class="muted" style="font-size:13px;font-weight:500">${label}</span>
         <span style="font-size:15px;font-weight:600;color:${TIER_COLORS[i]}">${fmt(ui.amount * TIER_MULT[i])}</span>
       </div>
-      ${shown.map(t => `<span class="idea">${esc(t)}</span>`).join('')}
+      ${shown.map(t => `<span class="idea">${esc(t.name)}</span>`).join('')}
     </div>`;
   }).join('');
 }
