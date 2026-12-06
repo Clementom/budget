@@ -4,60 +4,78 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="תקציב">
 <meta name="theme-color" content="#F7F8F6">
+<link rel="apple-touch-icon" href="icon.png">
 <title>תקציב חודשי</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
+:root{
+  --wrap:#EEEFEC; --bg:#F7F8F6; --card:#FFFFFF; --ink:#1E2320; --muted:#8A9099;
+  --line:#F0F1EE; --line2:#E6E8E4; --accent:#3E7C6B; --warn:#B8705F;
+  --bar:#E3E6E1; --btnline:#D5D9D3; --inkbtn:#1E2320; --inkbtnText:#FFFFFF;
+  --warnline:#E0C4BC;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --wrap:#0F1210; --bg:#161A18; --card:#1F2623; --ink:#EDF0EC; --muted:#8E968F;
+    --line:#2A322E; --line2:#2F3733; --accent:#6FB39C; --warn:#D9917E;
+    --bar:#2A322E; --btnline:#3A443F; --inkbtn:#EDF0EC; --inkbtnText:#161A18;
+    --warnline:#6B4A40;
+  }
+}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Heebo',system-ui,-apple-system,sans-serif;background:#EEEFEC;color:#1E2320;-webkit-font-smoothing:antialiased}
+body{margin:0;font-family:'Heebo',system-ui,-apple-system,sans-serif;background:var(--wrap);color:var(--ink);-webkit-font-smoothing:antialiased}
 button,input{font-family:'Heebo',system-ui,sans-serif}
-#app{max-width:430px;min-height:100vh;margin:0 auto;background:#F7F8F6;padding:calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column}
+#app{max-width:430px;min-height:100vh;margin:0 auto;background:var(--bg);padding:calc(env(safe-area-inset-top) + 40px) 24px calc(env(safe-area-inset-bottom) + 24px);display:flex;flex-direction:column}
 .view{display:flex;flex-direction:column;gap:20px;flex:1}
 .hidden{display:none !important}
-.muted{color:#8A9099}
-.lbl{font-size:13px;font-weight:500;color:#8A9099;padding:12px 0 4px}
+.muted{color:var(--muted)}
+.lbl{font-size:13px;font-weight:500;color:var(--muted);padding:12px 0 4px}
 .top{display:flex;justify-content:space-between;align-items:center;min-height:24px}
-.nav{font-size:20px;color:#8A9099;cursor:pointer;padding:0 4px}
+.nav{font-size:20px;color:var(--muted);cursor:pointer;padding:0 4px}
 .title{font-size:16px;font-weight:500}
-.link{color:#3E7C6B;font-weight:500;font-size:14px;cursor:pointer}
+.link{color:var(--accent);font-weight:500;font-size:14px;cursor:pointer}
 .balance{display:flex;flex-direction:column;gap:6px}
-.big{font-size:60px;font-weight:300;line-height:1;letter-spacing:-1px}
-.big small{font-size:26px;font-weight:400;color:#8A9099;margin-right:6px}
-.bar{height:6px;background:#E3E6E1;border-radius:6px;overflow:hidden}
-.bar div{height:100%;background:#3E7C6B;width:0;transition:width .3s}
-.card{background:#FFFFFF;border-radius:18px;padding:6px 18px 12px;display:flex;flex-direction:column}
-.row{display:flex;justify-content:space-between;align-items:center;font-size:16px;padding:12px 0;border-bottom:1px solid #F0F1EE;gap:10px}
+.big{font-size:60px;font-weight:300;line-height:1;letter-spacing:-1px;transition:opacity .3s}
+.hint{font-size:13px;color:var(--muted);line-height:1.5}
+.bar{height:6px;background:var(--bar);border-radius:6px;overflow:hidden}
+.bar div{height:100%;background:var(--accent);width:0;transition:width .3s}
+.card{background:var(--card);border-radius:18px;padding:6px 18px 12px;display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;align-items:center;font-size:16px;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
 .row:last-child{border-bottom:none}
-.sub{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;padding-top:12px;margin-top:4px;border-top:1px solid #E6E8E4}
+.tap{cursor:pointer}
+.sub{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;padding-top:12px;margin-top:4px;border-top:1px solid var(--line2)}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:10px}
 .foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
-.sline{display:flex;justify-content:space-between;font-size:14px;padding:0 4px;color:#3E7C6B;font-weight:500}
-.primary{width:100%;height:56px;border:none;border-radius:16px;background:#1E2320;color:#fff;font-size:16px;font-weight:500;cursor:pointer}
-.primary:disabled{background:#B9BEB6;cursor:default}
-.ghost{width:100%;height:52px;border:1px solid #D5D9D3;border-radius:16px;background:#fff;color:#1E2320;font-size:15px;font-weight:500;cursor:pointer}
-.ghost:disabled{color:#8A9099;cursor:default}
-input{width:100%;font-size:16px;border:1px solid #D5D9D3;border-radius:12px;padding:12px;background:#fff;color:#1E2320}
-.amountIn{border:none;background:transparent;text-align:center;font-size:76px;font-weight:300;padding:0;letter-spacing:-2px;outline:none}
+.sline{display:flex;justify-content:space-between;font-size:14px;padding:0 4px;color:var(--accent);font-weight:500}
+.primary{width:100%;height:56px;border:none;border-radius:16px;background:var(--inkbtn);color:var(--inkbtnText);font-size:16px;font-weight:500;cursor:pointer}
+.primary:disabled{opacity:.4;cursor:default}
+.ghost{width:100%;height:52px;border:1px solid var(--btnline);border-radius:16px;background:var(--card);color:var(--ink);font-size:15px;font-weight:500;cursor:pointer}
+.ghost:disabled{color:var(--muted);cursor:default}
+input{width:100%;font-size:16px;border:1px solid var(--btnline);border-radius:12px;padding:12px;background:var(--card);color:var(--ink)}
+.amountIn{border:none;background:transparent;text-align:center;font-size:76px;font-weight:300;padding:0;letter-spacing:-2px;outline:none;color:var(--ink)}
 .amountWrap{display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:10px}
-.cards{display:flex;gap:8px}
-.chip{flex:1;padding:12px 0;border:1px solid #D5D9D3;border-radius:14px;background:#fff;font-size:14px;color:#4A4F57;cursor:pointer}
-.chip.on{background:#1E2320;color:#fff;border-color:#1E2320;font-weight:500}
-.impact{background:#fff;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
+.cards{display:flex;flex-wrap:wrap;gap:8px}
+.chip{flex:0 0 calc(50% - 4px);padding:12px 0;border:1px solid var(--btnline);border-radius:14px;background:var(--card);font-size:14px;color:var(--ink);cursor:pointer}
+.chip.on{background:var(--inkbtn);color:var(--inkbtnText);border-color:var(--inkbtn);font-weight:500}
+.impact{background:var(--card);border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:14px}
 .irow{display:flex;justify-content:space-between;font-size:15px}
-.idea{font-size:15px;color:#1E2320;padding-right:12px;position:relative;line-height:1.4}
-.idea:before{content:'';position:absolute;right:0;top:9px;width:4px;height:4px;border-radius:50%;background:#B9BEB6}
-.tier{background:#fff;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.idea{font-size:15px;color:var(--ink);padding-right:12px;position:relative;line-height:1.4}
+.idea:before{content:'';position:absolute;right:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--muted)}
+.tier{background:var(--card);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .btns{display:flex;gap:8px}
-.btns button{flex:1;height:54px;border-radius:16px;font-size:15px;font-weight:500;border:1px solid #D5D9D3;background:#fff;color:#1E2320;cursor:pointer}
-.btns .ok{background:#3E7C6B;border-color:#3E7C6B;color:#fff}
-.btns .no{border-color:#E0C4BC;color:#B8705F}
+.btns button{flex:1;height:54px;border-radius:16px;font-size:15px;font-weight:500;border:1px solid var(--btnline);background:var(--card);color:var(--ink);cursor:pointer}
+.btns .ok{background:var(--accent);border-color:var(--accent);color:#fff}
+.btns .no{border-color:var(--warnline);color:var(--warn)}
 .fedit{display:grid;grid-template-columns:1fr 110px 32px;gap:8px;align-items:center;margin-bottom:8px}
-.del{border:none;background:none;color:#B8705F;font-size:15px;cursor:pointer;padding:4px}
-.sec{background:#fff;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
-#toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:#1E2320;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;transition:.25s;pointer-events:none;white-space:nowrap}
-#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.del{border:none;background:none;color:var(--warn);font-size:15px;cursor:pointer;padding:4px}
+.sec{background:var(--card);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+#toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%) translateY(20px);opacity:0;background:var(--inkbtn);color:var(--inkbtnText);padding:12px 16px;border-radius:14px;font-size:14px;transition:.25s;pointer-events:none;white-space:nowrap;display:flex;gap:14px;align-items:center}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.undo{background:none;border:none;color:var(--accent);font-weight:600;cursor:pointer;font-size:14px;padding:0}
 </style>
 </head>
 <body>
@@ -74,6 +92,7 @@ input{width:100%;font-size:16px;border:1px solid #D5D9D3;border-radius:12px;padd
       <span class="muted" style="font-size:15px">יתרה לחודש</span>
       <span class="big" id="balance"></span>
       <span class="muted" style="font-size:13px" id="ofBudget"></span>
+      <span class="hint" id="hint"></span>
     </div>
 
     <div class="bar"><div id="barFill"></div></div>
@@ -91,17 +110,31 @@ input{width:100%;font-size:16px;border:1px solid #D5D9D3;border-radius:12px;padd
     </div>
 
     <div class="foot">
-      <div class="sline"><span>נחסך ונשמר עד היום</span><span id="savedSum"></span></div>
+      <div class="sline"><span>חסכתי השנה</span><span id="savedSum"></span></div>
       <button class="ghost" id="transferBtn" data-act="transfer"></button>
       <button class="primary" data-act="add">הוספת הוצאה</button>
     </div>
   </section>
 
-  <!-- מסך הוספת הוצאה -->
+  <!-- רשימת הוצאות של כרטיס -->
+  <section id="cardlist" class="view hidden">
+    <div class="top">
+      <span class="nav" data-act="home">‹</span>
+      <span class="title" id="cardTitle"></span>
+      <span style="width:20px"></span>
+    </div>
+    <div class="card" id="cardExpList"></div>
+    <div class="sub" style="border:none;padding:0 4px"><span class="muted">סה"כ החודש</span><span id="cardListSum"></span></div>
+    <div class="foot">
+      <button class="ghost" data-act="home">חזרה</button>
+    </div>
+  </section>
+
+  <!-- מסך הוספה ועריכת הוצאה -->
   <section id="add" class="view hidden">
     <div class="top">
       <span class="nav" data-act="home">✕</span>
-      <span class="title">הוספת הוצאה</span>
+      <span class="title" id="addTitle">הוספת הוצאה</span>
       <span style="width:20px"></span>
     </div>
 
@@ -116,17 +149,13 @@ input{width:100%;font-size:16px;border:1px solid #D5D9D3;border-radius:12px;padd
     </div>
 
     <div class="impact">
-      <span style="font-size:13px;font-weight:500;color:#3E7C6B">מה זה עולה לך</span>
+      <span style="font-size:13px;font-weight:500;color:var(--accent)">מה זה עולה לך</span>
       <div class="irow"><span>חד פעמי</span><span style="font-weight:500" id="impOne"></span></div>
-      <div class="irow"><span>בשנה, אם זה יחזור כל חודש</span><span style="font-weight:600;color:#B8705F" id="impYear"></span></div>
+      <div class="irow"><span>בשנה, אם זה יחזור כל חודש</span><span style="font-weight:600;color:var(--warn)" id="impYear"></span></div>
     </div>
 
     <div class="foot">
-      <div class="btns">
-        <button class="no" data-act="decline">דחייה</button>
-        <button class="ok" data-act="accept">אישור</button>
-        <button data-act="deliberate">התלבטות</button>
-      </div>
+      <div class="btns" id="addBtns"></div>
     </div>
   </section>
 
@@ -145,11 +174,33 @@ input{width:100%;font-size:16px;border:1px solid #D5D9D3;border-radius:12px;padd
 
     <div id="tiers" style="display:flex;flex-direction:column;gap:12px"></div>
 
-    <span class="muted" style="font-size:12px;text-align:center">הרשימה לדוגמה. בהמשך נבנה את בריכת הרעיונות.</span>
+    <div class="foot">
+      <button class="ghost" data-act="shuffle">אופציות אחרות</button>
+      <button class="ghost" data-act="addOpt">הוסף אופציה</button>
+      <button class="primary" data-act="backAdd">חזרה להוספה</button>
+    </div>
+  </section>
+
+  <!-- הוספת אופציה לבריכה -->
+  <section id="addOpt" class="view hidden">
+    <div class="top">
+      <span class="nav" data-act="ideas">‹</span>
+      <span class="title">הוספת אופציה</span>
+      <span style="width:20px"></span>
+    </div>
+
+    <div class="sec">
+      <span class="lbl" style="padding:0">שם האופציה</span>
+      <input id="optName" type="text" placeholder="לדוגמה: ארוחת צהריים בפריז">
+    </div>
+
+    <div class="sec">
+      <span class="lbl" style="padding:0">מחיר (₪)</span>
+      <input id="optPrice" type="number" inputmode="decimal" placeholder="0">
+    </div>
 
     <div class="foot">
-      <button class="ghost" data-act="shuffle">רעיונות אחרים</button>
-      <button class="primary" data-act="backAdd">חזרה להוספה</button>
+      <button class="primary" data-act="saveOpt">שמירה</button>
     </div>
   </section>
 
@@ -183,72 +234,110 @@ input{width:100%;font-size:16px;border:1px solid #D5D9D3;border-radius:12px;padd
   </section>
 
 </div>
-<div id="toast"></div>
+<div id="toast"><span id="toastMsg"></span><button class="undo" id="toastBtn" data-act="undo" style="display:none">ביטול</button></div>
 
 <script>
 const KEY = 'budget-app-v1';
-const CARD_COLORS = {'מקס':'#7C8FA3','ישראכרט':'#C4956A','ביסיק':'#6A88B0','כאל':'#B8705F'};
+const CARDS = ['ישראכרט חתול', 'ישראכרט TOP', 'כאל שופרסל', 'מקס', 'כאל טיסות סודיות'];
+const CARD_COLORS = {
+  'ישראכרט חתול': '#C4956A',
+  'ישראכרט TOP': '#B9834F',
+  'כאל שופרסל': '#B8705F',
+  'מקס': '#7C8FA3',
+  'כאל טיסות סודיות': '#8E5A4F'
+};
 const TIER_LABELS = ['חד פעמי','חצי שנה','שנה'];
 const TIER_MULT = [1, 6, 12];
-const TIER_COLORS = ['#3E7C6B','#3E7C6B','#B8705F'];
-// בריכת רעיונות לדוגמה, לפי תקופה. נשלים אותה בהמשך.
-const POOL = [
-  {name: 'שייק בתאילנד', price: 10},
-  {name: 'מאפה קטן בכלוב ביפן', price: 10},
-  {name: 'אוניגרי ומשקה ב-7/11 יפן', price: 15},
-  {name: 'שניצל ובירה ב-7/11 יפן', price: 15},
-  {name: 'נקניקייה ולחמנייה בארץ', price: 15},
-  {name: 'ראמן ביפן', price: 20},
-  {name: 'קינוח בכלבו ביפן', price: 20},
-  {name: 'שכירות קטנוע ליום בקופנגן', price: 20},
-  {name: 'גבינת צדר', price: 20},
-  {name: 'ארוחת בוקר בסטארבקס יפן', price: 25},
-  {name: 'ארוחת סושי זולה', price: 30},
-  {name: 'עוגיות שורטברד סקוטיות', price: 30},
-  {name: 'לחם ומאפה ב-FIKA', price: 35},
-  {name: 'ארוחת ערב מפנקת בתאילנד או יפן', price: 45},
-  {name: '2 ראמן ביפן', price: 50},
-  {name: "מסאז' ושייק בתאילנד", price: 50},
-  {name: 'AESTURA Atobarrier 365 Cream', price: 50},
-  {name: 'ארוחת צהריים בגינזה', price: 60},
-  {name: 'ארוחת צהריים בלונדון', price: 60},
-  {name: 'The North Face Jaida top', price: 70},
-  {name: 'Cuisinart 7" Nonstick Skillet', price: 80},
-  {name: '3 ראמן ביפן', price: 90},
-  {name: 'לילה בהוסטל בקיוטו', price: 90},
-  {name: 'שבוע שיעורי יוגה בקופנגן', price: 90},
-  {name: 'מכנסיים וחולצה ביוניקלו', price: 100},
-  {name: 'לילה בקופנגן', price: 100},
-  {name: 'סוודר & other stories', price: 120},
-  {name: 'משחק זלדה', price: 150},
-  {name: 'כניסה ליום שלם לפארק בפוגי', price: 200},
-  {name: '90 עדשות מגע', price: 200},
-  {name: 'נעלי ספורט חדשות', price: 240},
-  {name: 'לילה בריוקאן ביפן', price: 250},
-  {name: 'מופע המילטון בלונדון', price: 300},
-  {name: 'Kånken Outlong', price: 380},
-  {name: 'יומיים בשמורה בתאילנד', price: 400},
-  {name: 'נעלי טיולים חדשות', price: 600},
-  {name: '3 ימים מלאים בקיוטו', price: 600},
-  {name: '4 ימים ביוון', price: 1000},
-  {name: '4 ימים מלאים בלונדון', price: 2000},
-  {name: 'שבוע טרק במון בלאן', price: 2500},
-  {name: 'טיסה לשבדיה', price: 2600},
-  {name: 'חודש אוכל ביפן', price: 4000},
-  {name: 'סקוטלנד', price: 5000},
-  {name: 'שבדיה דרך המלך! אור הצפון ארקטי', price: 5000},
-  {name: 'טרק בשבדיה', price: 6000},
-  {name: 'חודש בתאילנד', price: 10000},
-  {name: 'BAKE CHEESE TART', price: 6},
-  {name: 'סרט ביפן', price: 50},
-  {name: '3 לילות טוקיו Otsuka', price: 550},
-  {name: '3 לילות 9h שינגוקו', price: 250}
+const TIER_COLORS = ['var(--accent)','var(--accent)','var(--warn)'];
+const PER_TIER = 3;   // כמה אופציות מוצגות בכל שורה
+
+// בריכת האופציות הראשונית: [שם, מחיר בשקלים]
+const DEFAULT_POOL = [
+  ['BAKE CHEESE TART', 6],
+  ['שייק בתאילנד', 10],
+  ['מאפה קטן בכולבו ביפן', 10],
+  ['נקניקייה ולחמנייה בארץ', 15],
+  ['אוניגרי ומשקה ב7/11 יפן', 15],
+  ['שניצל ובירה 7/11 יפן', 15],
+  ['פטל טרי אנגליה', 15],
+  ['גלידה מאצ׳ה יפן', 15],
+  ['מנגו סטיקי רייס בתאילנד', 15],
+  ['ראמן ביפן', 20],
+  ['גבינת צדר', 20],
+  ['קינוח בכלבו ביפן', 20],
+  ['שכירות קטנוע ליום בקופנגן', 20],
+  ['אספרסו וקנולי ברומא', 20],
+  ['ארוחת בוקר בסטארבקס יפן', 25],
+  ['ארוחת בוקר בפארק עם קפה טוב', 25],
+  ['קינוח יפני מיוחד', 25],
+  ['שיעור פילאטיס בfit house', 25],
+  ['פלאפל', 25],
+  ['פיצה ברוקלין אחרי אקסטטיק', 26],
+  ['ארוחת סושי זולה', 30],
+  ['עוגיות שורטברד סקוטיות', 30],
+  ['זר פרחים קטן הביתה', 30],
+  ['לחם ומאפה ב FIKA', 35],
+  ['קפה ומאפה בבית קפה', 35],
+  ['ארוחת בוקר מפנקת בשבת', 40],
+  ['Hakone Open-Air Museum', 40],
+  ['ארוחת ערב מפנקת בתאילנד או יפן', 45],
+  ['פיקניק מושקע בים', 45],
+  ['2 ראמן ביפן', 50],
+  ["מסאז' ושייק בתאילנד", 50],
+  ['AESTURA Atobarrier 365 Cream', 50],
+  ['סרט ביפן', 50],
+  ['קילו ליצ׳י', 50],
+  ['שוקולד לונדון', 50],
+  ['Osaka Aquarium', 60],
+  ['ארוחת צהריים בגינזה', 60],
+  ['ארוחת צהריים בלונדון', 60],
+  ['The North Face Jaida top', 70],
+  ['נסיעה לירושלים', 70],
+  ['Cuisinart 7" Nonstick Skillet', 80],
+  ['ארוחת פירות ים ביוון', 80],
+  ['3 ראמן ביפן', 90],
+  ['לילה בהוסטל בקיוטו', 90],
+  ['שבוע שיעורי יוגה בקופנגן', 90],
+  ['שיננית', 90],
+  ['מכנסיים וחולצה ביוניקלו', 100],
+  ['לילה בקופנגן', 100],
+  ['team labs borderless', 100],
+  ['סוודר & other stories', 120],
+  ['Barbour Gianna dress', 140],
+  ['משחק זלדה', 150],
+  ['אוזניות טובות למוזיקה', 175],
+  ['כניסה ליום שלם לפארק בפוגי', 200],
+  ['90 עדשות מגע', 200],
+  ['טיול סופש במדבר עם לינה בשטח', 200],
+  ['נעלי ספורט חדשות', 240],
+  ['לילה בריוקאן ביפן', 250],
+  ['3 לילות 9h שינגוקו', 250],
+  ['מופע המילטון בלונדון', 300],
+  ['Kånken Outlong', 380],
+  ['יומיים בשמורה בתאילנד', 400],
+  ['יומיים בקאו סוק', 500],
+  ['3 לילות טוקיו Otsuka', 550],
+  ['נעלי טיולים חדשות', 600],
+  ['3 ימים מלאים בקיוטו', 600],
+  ['4 ימים ביוון', 1000],
+  ['שבוע מפנק בקופנגן', 1000],
+  ['3 ימים ברומא + קניות נקניקים וגבינות', 1400],
+  ['4 ימים מלאים בלונדון', 2000],
+  ['שבוע טרק במון בלאן', 2500],
+  ['טיסה לשבדיה', 2600],
+  ['חודש אוכל ביפן', 4000],
+  ['סקוטלנד', 5000],
+  ['שבדיה דרך המלך! אור הצפון ארקטי', 5000],
+  ['טרק בשבדיה', 5500],
+  ['חודש בתאילנד', 10000]
 ];
 
 function id(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
 function monthKey(d = new Date()){ return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0'); }
 function fmt(n){ return Math.round(n).toLocaleString('he-IL') + ' ₪'; }
 function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function dstr(iso){ return new Date(iso).toLocaleDateString('he-IL', {day:'numeric', month:'numeric'}); }
+function poolFromDefault(){ return DEFAULT_POOL.map(([name, price]) => ({name, price})); }
 
 function defaults(){
   return {
@@ -258,21 +347,25 @@ function defaults(){
       {id: id(), name: 'חשמל', amount: 190},
       {id: id(), name: 'הוצאות קבועות', amount: 310}
     ],
-    cards: ['מקס','ישראכרט','ביסיק','כאל'],
+    cards: CARDS.slice(),
     expenses: [],
-    savings: []
+    savings: [],
+    pool: poolFromDefault()
   };
 }
 function load(){
-  try {
-    const d = JSON.parse(localStorage.getItem(KEY));
-    if (d && Array.isArray(d.fixed)) return d;
-  } catch(e) {}
-  return defaults();
+  let d = null;
+  try { d = JSON.parse(localStorage.getItem(KEY)); } catch(e) {}
+  if (!d || !Array.isArray(d.fixed)) d = defaults();
+  d.cards = CARDS.slice();                              // שמות הכרטיסים קבועים
+  if (!Array.isArray(d.pool)) d.pool = poolFromDefault();
+  return d;
 }
 let S = load();
-let D = null;                       // עותק עריכה למסך ההגדרות
-let ui = {view: 'home', amount: 0, card: 'כאל', rot: 0};
+let D = null;
+let undoFn = null;
+let undoTimer;
+let ui = {view: 'home', amount: 0, card: 'מקס', rot: 0, editId: null};
 
 function save(){
   try { localStorage.setItem(KEY, JSON.stringify(S)); }
@@ -287,15 +380,20 @@ function fixedSum(){ return S.fixed.reduce((s,f) => s + f.amount, 0); }
 function transferSum(){ return S.savings.filter(s => s.type === 'transfer' && s.month === monthKey()).reduce((s,x) => s + x.amount, 0); }
 function balance(){ return S.budget - fixedSum() - cardsSum() - transferSum(); }
 function transferredThisMonth(){ return S.savings.some(s => s.type === 'transfer' && s.month === monthKey()); }
-function savedSum(){ return S.savings.reduce((s,x) => s + x.amount, 0); }
+function savedThisYear(){
+  const y = new Date().getFullYear();
+  return S.savings.filter(s => new Date(s.date).getFullYear() === y).reduce((a,x) => a + x.amount, 0);
+}
 
 // ---- רינדור ----
 function renderHome(){
-  const now = new Date();
-  document.getElementById('monthLabel').textContent = now.toLocaleDateString('he-IL', {month:'long', year:'numeric'});
+  document.getElementById('monthLabel').textContent = new Date().toLocaleDateString('he-IL', {month:'long', year:'numeric'});
   const bal = balance();
   document.getElementById('balance').innerHTML = fmt(bal);
   document.getElementById('ofBudget').textContent = 'מתוך ' + fmt(S.budget) + ' לחודש';
+  document.getElementById('hint').textContent = monthExp().length
+    ? ''
+    : 'עדיין לא נרשמו הוצאות החודש. הוסיפי הוצאה ראשונה כדי לראות את היתרה מתעדכנת.';
   const spentPct = S.budget > 0 ? Math.max(0, Math.min(100, (S.budget - bal) / S.budget * 100)) : 0;
   document.getElementById('barFill').style.width = spentPct + '%';
 
@@ -304,42 +402,53 @@ function renderHome(){
   document.getElementById('fixedSum').textContent = fmt(fixedSum());
 
   document.getElementById('cardRows').innerHTML = S.cards.map(c =>
-    `<div class="row"><span><i class="dot" style="background:${CARD_COLORS[c] || '#8A9099'}"></i>${esc(c)}</span><span style="font-weight:500">${fmt(cardSpent(c))}</span></div>`).join('');
+    `<div class="row tap" data-act="cardOpen" data-card="${esc(c)}"><span style="display:flex;align-items:center"><i class="dot" style="background:${CARD_COLORS[c] || '#8A9099'}"></i>${esc(c)}</span><span style="font-weight:500">${fmt(cardSpent(c))}</span></div>`).join('');
   document.getElementById('cardSum').textContent = fmt(cardsSum());
 
-  document.getElementById('savedSum').textContent = fmt(savedSum());
+  document.getElementById('savedSum').textContent = fmt(savedThisYear());
   const tb = document.getElementById('transferBtn');
   const done = transferredThisMonth();
   tb.textContent = done ? 'הועבר לחיסכון החודש' : 'להעביר לחיסכון בסוף החודש';
   tb.disabled = done || bal <= 0;
 }
 
+function renderCardList(){
+  document.getElementById('cardTitle').textContent = ui.card;
+  const list = monthExp().filter(e => e.card === ui.card).sort((a,b) => new Date(b.date) - new Date(a.date));
+  document.getElementById('cardExpList').innerHTML = list.length
+    ? list.map(e => `<div class="row tap" data-act="editExp" data-id="${e.id}"><span style="font-weight:500">${fmt(e.amount)}</span><span class="muted" style="font-size:13px">${dstr(e.date)} · לעריכה</span></div>`).join('')
+    : '<div class="row muted" style="justify-content:center">אין הוצאות בכרטיס הזה החודש</div>';
+  document.getElementById('cardListSum').textContent = fmt(cardSpent(ui.card));
+}
+
 function renderAdd(){
+  document.getElementById('addTitle').textContent = ui.editId ? 'עריכת הוצאה' : 'הוספת הוצאה';
   document.getElementById('cardPick').innerHTML = S.cards.map(c =>
     `<button class="chip ${c === ui.card ? 'on' : ''}" data-act="pickCard" data-card="${esc(c)}">${esc(c)}</button>`).join('');
   document.getElementById('impOne').textContent = ui.amount > 0 ? fmt(ui.amount) : '—';
   document.getElementById('impYear').textContent = ui.amount > 0 ? fmt(ui.amount * 12) : '—';
+  document.getElementById('addBtns').innerHTML = ui.editId
+    ? `<button class="no" data-act="deleteEdit">מחיקה</button><button class="ok" data-act="saveEdit">שמירה</button>`
+    : `<button class="no" data-act="decline">דחייה</button><button class="ok" data-act="accept">אישור</button><button data-act="deliberate">התלבטות</button>`;
 }
 
 function renderIdeas(){
   document.getElementById('ideasAmt').innerHTML = fmt(ui.amount) + ' <span class="muted" style="font-size:14px">באשראי ' + esc(ui.card) + '</span>';
   document.getElementById('tiers').innerHTML = TIER_LABELS.map((label, i) => {
-    // רעיונות במרווח של 20% מעלה ומטה מהסכום. אם יש פחות משניים, לוקחים את הקרובים ביותר
+    // אופציות במרווח של 20% מעלה ומטה מהסכום של השורה
     const v = Math.max(1, ui.amount * TIER_MULT[i]);
-    let cands = POOL.filter(p => p.price >= v * 0.8 && p.price <= v * 1.2);
-    if (cands.length < 2) {
-      cands = POOL.slice()
-        .sort((a, b) => Math.abs(Math.log(a.price / v)) - Math.abs(Math.log(b.price / v)))
-        .slice(0, 4);
-    }
-    // הגרלה אקראית בכל רינדור, כך שכפתור "רעיונות אחרים" מביא שילוב חדש
-    const shown = cands.slice().sort(() => Math.random() - 0.5).slice(0, 2);
+    const cands = S.pool.filter(p => p.price >= v * 0.8 && p.price <= v * 1.2);
+    const n = cands.length;
+    // עד 3 אופציות בכל פעם. "אופציות אחרות" ממשיך לחלון הבא ברשימה
+    const start = n ? (ui.rot * PER_TIER) % n : 0;
+    const shown = [];
+    for (let k = 0; k < Math.min(PER_TIER, n); k++) shown.push(cands[(start + k) % n]);
     return `<div class="tier">
       <div style="display:flex;justify-content:space-between;align-items:baseline">
         <span class="muted" style="font-size:13px;font-weight:500">${label}</span>
         <span style="font-size:15px;font-weight:600;color:${TIER_COLORS[i]}">${fmt(ui.amount * TIER_MULT[i])}</span>
       </div>
-      ${shown.map(t => `<span class="idea">${esc(t.name)}</span>`).join('')}
+      ${shown.length ? shown.map(t => `<span class="idea">${esc(t.name)}</span>`).join('') : '<span class="muted" style="font-size:14px">אין עדיין אופציה קרובה לסכום הזה</span>'}
     </div>`;
   }).join('');
 }
@@ -359,53 +468,117 @@ function renderSettings(){
 }
 
 // ---- ניווט ----
+function refresh(){
+  if (ui.view === 'home') renderHome();
+  else if (ui.view === 'cardlist') renderCardList();
+  else if (ui.view === 'add') renderAdd();
+  else if (ui.view === 'ideas') renderIdeas();
+  else if (ui.view === 'settings') renderSettings();
+}
 function go(view){
   ui.view = view;
   document.querySelectorAll('.view').forEach(v => v.classList.toggle('hidden', v.id !== view));
-  if (view === 'home') renderHome();
-  if (view === 'add') renderAdd();
-  if (view === 'ideas') renderIdeas();
-  if (view === 'settings') { D = JSON.parse(JSON.stringify(S)); renderSettings(); }
+  if (view === 'settings') D = JSON.parse(JSON.stringify(S));
+  if (view === 'addOpt') {
+    document.getElementById('optName').value = '';
+    document.getElementById('optPrice').value = '';
+  }
+  refresh();
   window.scrollTo(0, 0);
 }
 
-let toastTimer;
-function toast(t){
+// ---- הודעות, כולל ביטול לזמן מוגבל ----
+function toast(msg){ showToast(msg, null); }
+function showToast(msg, undo){
   const el = document.getElementById('toast');
-  el.textContent = t;
+  document.getElementById('toastMsg').textContent = msg;
+  const btn = document.getElementById('toastBtn');
+  btn.style.display = undo ? '' : 'none';
+  undoFn = undo;
   el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 1800);
+  clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { el.classList.remove('show'); undoFn = null; }, 4500);
 }
 
-// ---- פעולות ----
+// ---- פעולות על הוצאות ----
+function deleteExpense(expId){
+  const item = S.expenses.find(x => x.id === expId);
+  if (!item) return;
+  S.expenses = S.expenses.filter(x => x.id !== expId);
+  save();
+  showToast('ההוצאה נמחקה', () => { S.expenses.push(item); save(); refresh(); });
+  refresh();
+}
+
+// ---- אירועים ----
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]');
   if (!el) return;
   const act = el.dataset.act;
 
   if (act === 'settings') return go('settings');
-  if (act === 'home') return go('home');
-  if (act === 'add') { ui.amount = 0; document.getElementById('amountInput').value = ''; return go('add'); }
+  if (act === 'home') { ui.editId = null; return go('home'); }
+  if (act === 'undo') { if (undoFn) undoFn(); undoFn = null; document.getElementById('toast').classList.remove('show'); return; }
+
+  if (act === 'add') { ui.editId = null; ui.amount = 0; document.getElementById('amountInput').value = ''; return go('add'); }
   if (act === 'backAdd') return go('add');
-  if (act === 'deliberate') { if (ui.amount <= 0) return toast('הכניסי סכום קודם'); return go('ideas'); }
+  if (act === 'deliberate') { if (ui.amount <= 0) return toast('הכניסי סכום קודם'); ui.rot = 0; return go('ideas'); }
+  if (act === 'ideas') return go('ideas');
   if (act === 'shuffle') { ui.rot++; return renderIdeas(); }
   if (act === 'pickCard') { ui.card = el.dataset.card; return renderAdd(); }
+
+  if (act === 'addOpt') return go('addOpt');
+  if (act === 'saveOpt') {
+    const name = document.getElementById('optName').value.trim();
+    const price = parseFloat(document.getElementById('optPrice').value);
+    if (!name) return toast('כתבי שם לאופציה');
+    if (!(price > 0)) return toast('כתבי מחיר');
+    S.pool.push({name, price});
+    save();
+    go('ideas');
+    return toast('נוספה לבריכה ✓');
+  }
+
+  if (act === 'cardOpen') { ui.card = el.dataset.card; return go('cardlist'); }
+  if (act === 'editExp') {
+    const item = S.expenses.find(x => x.id === el.dataset.id);
+    if (!item) return;
+    ui.editId = item.id;
+    ui.amount = item.amount;
+    ui.card = item.card;
+    go('add');
+    document.getElementById('amountInput').value = item.amount;
+    return;
+  }
+  if (act === 'saveEdit') {
+    if (ui.amount <= 0) return toast('הכניסי סכום קודם');
+    const item = S.expenses.find(x => x.id === ui.editId);
+    if (item) { item.amount = ui.amount; item.card = ui.card; save(); }
+    ui.editId = null;
+    go('home');
+    return toast('עודכן ✓');
+  }
+  if (act === 'deleteEdit') {
+    const expId = ui.editId;
+    ui.editId = null;
+    go('home');
+    return deleteExpense(expId);
+  }
 
   if (act === 'accept') {
     if (ui.amount <= 0) return toast('הכניסי סכום קודם');
     S.expenses.push({id: id(), card: ui.card, amount: ui.amount, month: monthKey(), date: new Date().toISOString()});
     save();
-    toast('נרשם ✓');
-    return go('home');
+    go('home');
+    return toast('נרשם ✓');
   }
 
   if (act === 'decline') {
     if (ui.amount <= 0) return toast('הכניסי סכום קודם');
     S.savings.push({id: id(), type: 'skip', month: monthKey(), amount: ui.amount, date: new Date().toISOString()});
     save();
-    toast('נחסך ' + fmt(ui.amount));
-    return go('home');
+    go('home');
+    return toast('נחסך ' + fmt(ui.amount));
   }
 
   if (act === 'transfer') {
@@ -414,25 +587,21 @@ document.addEventListener('click', e => {
     if (!confirm('להעביר ' + fmt(amt) + ' לחיסכון?')) return;
     S.savings.push({id: id(), type: 'transfer', month: monthKey(), amount: amt, date: new Date().toISOString()});
     save();
-    toast('הועבר לחיסכון ✓');
-    return renderHome();
+    refresh();
+    return toast('הועבר לחיסכון ✓');
   }
 
   if (act === 'addFixed') { D.fixed.push({id: id(), name: '', amount: 0}); return renderSettings(); }
   if (act === 'delFixed') { D.fixed.splice(+el.dataset.idx, 1); return renderSettings(); }
-  if (act === 'delExp') {
-    S.expenses = S.expenses.filter(x => x.id !== el.dataset.id);
-    save();
-    return renderSettings();
-  }
+  if (act === 'delExp') { return deleteExpense(el.dataset.id); }
   if (act === 'saveSettings') {
     D.fixed = D.fixed.filter(f => (f.name || '').trim() !== '' || f.amount > 0);
     D.budget = parseFloat(D.budget) || 0;
     S.budget = D.budget;
     S.fixed = D.fixed;
     save();
-    toast('נשמר ✓');
-    return go('home');
+    go('home');
+    return toast('נשמר ✓');
   }
 });
 
